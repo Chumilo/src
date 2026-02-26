@@ -1,0 +1,328 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mecanumbot">
+
+
+    <xacro:arg name="is_ignition" default="true"/>
+   
+    <xacro:include filename="$(find mecanumbot_description)/urdf/mecanumbot_gazebo.xacro"/>
+  
+    <xacro:include filename="$(find mecanumbot_description)/urdf/mecanumbot_ros2_control.xacro"/>
+ 
+    <link name="base_footprint"/>
+
+    <link name="base_link">
+
+    <inertial>
+      <origin
+        xyz="0.0645765264490725 6.44484544934931E-05 0.0761732919069601"
+        rpy="0 0 0"/>
+        <mass
+        value="2.66986208376597"/>
+    
+      <inertia
+        ixx="0.0060485053844082"
+        ixy="-8.26596725111975E-07"
+        ixz="-0.000158333630328208"
+        iyy="0.0131597512658162"
+        iyz="3.10229291622047E-06"
+        izz="0.0183138062882822"/>
+    </inertial>
+
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 0 1" />
+      </material>
+    </visual>
+
+    <collision>
+   
+      <origin
+        xyz="0 0 0.0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+
+  <link
+    name="Right_Wheel_Back_Link">
+
+    <inertial>
+      <origin
+        xyz="-1.7648E-06 -9.2672E-07 -0.02631"
+        rpy="0 0 0" />
+    
+      <mass
+        value="0.2302" />
+      <inertia
+        ixx="6.7617E-05"
+        ixy="1.6086E-09"
+        ixz="-4.227E-11"
+        iyy="6.7615E-05"
+        iyz="-2.2205E-11"
+        izz="8.3477E-05" />
+    </inertial>
+
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Right_Wheel_Back_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.83 0.83 0.83 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Right_Wheel_Back_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint
+    name="Right_Wheel_Back_Joint"
+    type="continuous">
+   
+    <origin
+      xyz="-0.1465 -0.2 -0.0155"
+      rpy="1.5708 -0.073153 0" />
+   
+    <parent
+      link="base_link" />
+    <child
+      link="Right_Wheel_Back_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="4.4"
+      velocity="6.9" />
+
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+   
+  </joint>
+
+  <link
+    name="Left_Wheel_Back_Link">
+ 
+    <inertial>
+      <origin
+        xyz="1.9444E-06 4.3686E-07 0.026834"
+        rpy="0 0 0" />
+      <mass
+        value="0.23026" />
+      <inertia
+        ixx="6.7681E-05"
+        ixy="8.3582E-10"
+        ixz="-4.6614E-11"
+        iyy="6.7677E-05"
+        iyz="-1.0465E-11"
+        izz="8.3602E-05" />
+    </inertial>
+
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Left_Wheel_Back_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.83 0.83 0.83 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Left_Wheel_Back_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint
+    name="Left_Wheel_Back_Joint"
+    type="continuous">
+  
+    <origin
+      xyz="-0.1465 0.20003 -0.0155"
+      rpy="1.5708 0.10225 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Left_Wheel_Back_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="4.4"
+      velocity="6.9" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+
+  <link
+    name="Right_Wheel_Front_Link">
+ 
+    <inertial>
+      <origin
+        xyz="1.5848E-05 9.4198E-07 -0.026292"
+        rpy="0 0 0" />
+      <mass
+        value="0.23026" />
+      <inertia
+        ixx="6.768E-05"
+        ixy="1.5009E-09"
+        ixz="4.323E-11"
+        iyy="6.7678E-05"
+        iyz="2.0218E-11"
+        izz="8.3602E-05" />
+    </inertial>
+
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Right_Wheel_Front_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.83 0.83 0.83 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Right_Wheel_Front_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint
+    name="Right_Wheel_Front_Joint"
+    type="continuous">
+   
+    <origin
+      xyz="0.14318 -0.2 -0.015667"
+      rpy="1.5708 -0.11875 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Right_Wheel_Front_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="4.4"
+      velocity="6.9" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+
+  <link
+    name="Left_Wheel_Front_Link">
+  
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+       <mass
+        value="0.23026" />
+      <inertia
+        ixx="6.768E-05"
+        ixy="1.5009E-09"
+        ixz="4.323E-11"
+        iyy="6.7678E-05"
+        iyz="2.0218E-11"
+        izz="8.3602E-05" />
+    </inertial>
+
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Left_Wheel_Front_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanumbot_description/meshes/Left_Wheel_Front_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint
+    name="Left_Wheel_Front_Joint"
+    type="continuous">
+   
+    <origin
+      xyz="0.1445 0.20003 -0.0155"
+      rpy="1.5708 0.4083 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Left_Wheel_Front_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="4.4"
+      velocity="6.9" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+
+</robot>

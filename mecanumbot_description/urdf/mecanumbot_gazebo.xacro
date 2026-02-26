@@ -1,0 +1,64 @@
+<?xml version="1.0"?> 
+
+
+<robot name="mecanumbot" xmlns:xacro="http://www.ros.org/wiki/xacro"> 
+    
+    <gazebo reference="Right_Wheel_Back_Link"> <!-- Aplica estos parametros al link indicado -->
+        <mu1>100000000000000.0</mu1>           <!-- Coeficiente de friccion (direccion 1). Valor extremadamente alto -->
+        <mu2>100000000000000.0</mu2>           <!-- Coeficiente de friccion (direccion 2). Valor extremadamente alto -->
+        <kp>1000000000000.0</kp>               <!-- Rigidez del contacto (penalty method). Muy alta -->
+        <kd>10.0</kd>                           <!-- Amortiguamiento del contacto -->
+        <minDepth>0.001</minDepth>              <!-- Penetracion minima antes de aplicar fuerza de contacto -->
+        <maxVel>0.1</maxVel>                    <!-- Velocidad maxima de correccion del solver de contacto -->
+        <fdir1>1 0 0</fdir1>                    <!-- Direccion tangencial 1 para friccion (vector unitario en el link) -->
+    </gazebo>
+
+        
+    <gazebo reference="Left_Wheel_Back_Link">
+        <mu1>100000000000000.0</mu1>           <!-- Friccion mu1 muy alta: podria causar inestabilidades numericas -->
+        <mu2>100000000000000.0</mu2>           <!-- Friccion mu2 muy alta -->
+        <kp>1000000000000.0</kp>               <!-- Rigidez de contacto muy alta -->
+        <kd>10.0</kd>                           <!-- Amortiguamiento de contacto -->
+        <minDepth>0.001</minDepth>              <!-- Profundidad minima para contacto -->
+        <maxVel>0.1</maxVel>                    <!-- Limite de velocidad del solver -->
+        <fdir1>1 0 0</fdir1>                    <!-- Direccion principal de friccion -->
+    </gazebo>
+
+    
+    <gazebo reference="Right_Wheel_Front_Link">
+        <mu1>100000000000000.0</mu1>           <!-- Friccion tangencial direccion 1 -->
+        <mu2>100000000000000.0</mu2>           <!-- Friccion tangencial direccion 2 -->
+        <kp>1000000000000.0</kp>               <!-- Rigidez del contacto -->
+        <kd>10.0</kd>                           <!-- Amortiguamiento del contacto -->
+        <minDepth>0.001</minDepth>              <!-- Umbral de penetracion -->
+        <maxVel>0.1</maxVel>                    <!-- Limite de correccion del solver -->
+        <fdir1>1 0 0</fdir1>                    <!-- Direccion de friccion definida -->
+    </gazebo>
+
+    
+    <gazebo reference="Left_Wheel_Front_Link">
+        <mu1>100000000000000.0</mu1>           <!-- Nota: valores tan altos de mu pueden bloquear el movimiento -->
+        <mu2>100000000000000.0</mu2>           
+        <kp>1000000000000.0</kp>               
+        <kd>10.0</kd>                           
+        <minDepth>0.001</minDepth>              
+        <maxVel>0.1</maxVel>                    
+        <fdir1>1 0 0</fdir1>                    
+    </gazebo>
+
+  
+    <gazebo>
+        <xacro:if value="$(arg is_ignition)"> 
+            <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+                <parameters>$(find mecanumbot_controller)/config/mecanumbot_controllers.yaml</parameters>
+            </plugin>
+        </xacro:if>
+
+        
+        <xacro:unless value="$(arg is_ignition)">
+             <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(find mecanumbot_controller)/config/mecanumbot_controllers.yaml</parameters>
+            </plugin>
+        </xacro:unless>    
+    </gazebo>
+</robot>

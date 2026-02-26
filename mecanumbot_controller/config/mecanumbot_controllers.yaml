@@ -1,0 +1,42 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    
+    simple_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    mecanumbot_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+mecanumbot_controller:
+  ros__parameters:
+    type: diff_drive_controller/DiffDriveController
+    use_stamped_vel: true
+    left_wheel_names: ["Left_Wheel_Front_Joint", "Left_Wheel_Back_Joint"]
+    right_wheel_names: ["Right_Wheel_Front_Joint", "Right_Wheel_Back_Joint"]
+
+    wheel_separation: 0.25        
+    wheel_radius: 0.05 
+
+    base_frame_id: base_footprint
+    
+
+simple_velocity_controller:
+  ros__parameters:
+    joints:
+      - Right_Wheel_Back_Joint
+      - Left_Wheel_Back_Joint
+      - Right_Wheel_Front_Joint
+      - Left_Wheel_Front_Joint
+
+    command_interfaces:
+      - velocity
+    state_interfaces:
+      - velocity
+
+    
